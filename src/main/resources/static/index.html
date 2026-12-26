@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVENTRIX — Inventory Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">I</div><div><div class="brand-name">INVENTRIX<span>.</span></div><div class="brand-sub">INVENTORY SUITE</div></div></div>
+  <div class="workspace"><span class="workspace-dot"></span><span>Workspace</span><span class="workspace-caret">⌄</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+   <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+   <button class="nav-item" data-page="products"><span class="nav-icon">▦</span>Products</button>
+   <button class="nav-item" data-page="categories"><span class="nav-icon">▤</span>Categories</button>
+   <button class="nav-item" data-page="purchases"><span class="nav-icon">↙</span>Purchases</button>
+   <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span>Sales</button>
+   <button class="nav-item" data-page="suppliers"><span class="nav-icon">◉</span>Suppliers</button>
+   <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span>Customers</button>
+   <div class="nav-label nav-label-spaced">INVENTORY</div>
+   <button class="nav-item" data-page="stock"><span class="nav-icon">▧</span>Stock & Adjustments</button>
+   <button class="nav-item" data-page="movements"><span class="nav-icon">⇄</span>Stock Ledger</button>
+   <button class="nav-item" data-page="returns"><span class="nav-icon">↶</span>Returns</button>
+   <div class="nav-label nav-label-spaced">INSIGHTS</div>
+   <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✳</div><div><strong>Need a hand?</strong><span>Read the setup guide</span></div><a href="/README.md" target="_blank">↗</a></div><div class="profile"><div class="avatar">I</div><div><strong>Workspace</strong><span>Local environment</span></div><span class="profile-menu">···</span></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><div class="system-status"><i></i> System operational</div><button class="icon-button" title="Refresh" id="refreshBtn">↻</button><div class="top-avatar">I</div></div></header>
+  <section class="content">
+   <div id="pageHeader" class="page-header"><div><div class="eyebrow" id="eyebrow">MONDAY, YOUR WORKSPACE</div><h1 id="pageTitle">Good morning.</h1><p id="pageDescription">A clear view of what's happening across your inventory.</p></div><div class="header-actions" id="headerActions"></div></div>
+   <div id="pageContent"></div>
+   <footer>INVENTRIX <span>·</span> Inventory Suite <span class="footer-right">Local workspace · Data stored in MySQL</span></footer>
+  </section>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><div class="eyebrow">WORKSPACE ENTRY</div><h2 id="modalTitle">Add record</h2></div><button class="close-btn" id="closeModal">×</button></div><form id="recordForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-quiet" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save record <span>→</span></button></div></form></div></div>
+<script src="/app.js"></script>
+</body></html>
