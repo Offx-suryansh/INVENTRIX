@@ -1,68 +1,99 @@
 # INVENTRIX
-**Inventory Management System** — Java 21, Spring Boot, MySQL 8, HTML/CSS/JavaScript.
+### Inventory Management System
 
-## Included modules
-- Products: create, edit, archive, SKU, category, supplier, pricing, reorder levels.
-- Categories, suppliers and customers: full CRUD.
-- Purchases: record supplier purchases; stock increases and stock ledger entry is written atomically.
-- Sales: record customer sales; stock decreases only when sufficient stock exists.
-- Stock adjustments: set a verified physical count with reason and audit record.
-- Returns: sales return adds stock; purchase return removes stock after stock validation.
-- Stock ledger and stock valuation / sales reports.
-- Dashboard metrics are calculated from MySQL, not hardcoded sample data.
+A full-stack inventory management system built to simplify product tracking, stock management, purchases, sales, and inventory operations.
 
-## Requirements
+## Features
+
+- **Product Management** – Add, update, archive, and manage products.
+- **Category Management** – Organize products into categories.
+- **Supplier Management** – Maintain supplier records.
+- **Customer Management** – Manage customer information.
+- **Purchase Management** – Record purchases and automatically update stock.
+- **Sales Management** – Manage sales with real-time stock validation.
+- **Stock Adjustments** – Update inventory with proper audit records.
+- **Returns Management** – Handle sales and purchase returns.
+- **Stock Ledger** – Track inventory movements and changes.
+- **Reports & Analytics** – View stock valuation and sales reports.
+- **Dashboard** – Monitor inventory performance using live database data.
+
+## Tech Stack
+
+- Java 21
+- Spring Boot
+- MySQL 8
+- HTML5
+- CSS3
+- JavaScript
+- Maven
+
+## Getting Started
+
+### Prerequisites
+
 - Java 21
 - Maven 3.9+
-- MySQL 8.0+ (or Docker Desktop)
+- MySQL 8.0+
 
-## Fastest setup (Docker MySQL)
-1. Extract this ZIP.
-2. Open the `INVENTRIX` folder in VS Code.
-3. Start MySQL:
-   ```powershell
-   docker compose up -d
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Offx-suryansh/INVENTRIX.git
    ```
-4. Start the application:
+
+2. Navigate to the project:
+
+   ```bash
+   cd INVENTRIX
+   ```
+
+3. Create a MySQL database:
+
+   ```sql
+   CREATE DATABASE inventrix;
+   ```
+
+4. Configure your database credentials using environment variables:
+
    ```powershell
+   $env:DB_USERNAME="root"
+   $env:DB_PASSWORD="your_password"
+   ```
+
+5. Start the application:
+
+   ```bash
    mvn spring-boot:run
    ```
-5. Open http://localhost:8080
 
-Default local database connection: `root` / `root`, database `inventrix`.
-For an existing local MySQL server, create database `inventrix` and change `DB_USERNAME` / `DB_PASSWORD` in your environment or `application.properties`.
+6. Open in your browser:
 
-## Windows PowerShell (without Docker)
-```powershell
-# Create the database in MySQL first:
-# CREATE DATABASE inventrix;
-$env:DB_USERNAME="root"
-$env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
-mvn spring-boot:run
-```
+   **http://localhost:8080**
 
-## Build executable JAR
-```powershell
-mvn clean package
-java -jar target/inventrix-1.0.0.jar
-```
+## Project Highlights
 
-## Configuration
-Environment variables: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `PORT`.
-The app serves its UI and REST API from the same origin. `Dockerfile` is included for future deployment. Deployment is not required for local use.
+- Database-driven inventory operations.
+- Automatic stock updates for purchases and sales.
+- Stock validation to prevent insufficient inventory sales.
+- Transaction-based purchase and sales processing.
+- Inventory movement tracking and reporting.
+- Clean, responsive, and user-friendly interface.
 
-## API overview
-- `GET/POST /api/products`, `PUT/DELETE /api/products/{id}`
-- `GET/POST/PUT/DELETE /api/categories`
-- `GET/POST/PUT/DELETE /api/suppliers`
-- `GET/POST/PUT/DELETE /api/customers`
-- `GET/POST /api/purchases`
-- `GET/POST /api/sales`
-- `GET /api/movements`, `POST /api/adjustments`, `POST /api/returns`
-- `GET /api/dashboard`, `/api/reports/stock`, `/api/reports/sales`
+## Future Scope
 
-## Notes
-- No login/signup, as requested.
-- This starter is a single-warehouse operational inventory system. The schema can be extended with warehouse-level stock balances before enabling multiple warehouses.
-- No fake demo records are inserted. Start by adding categories, suppliers and products.
-- For a production deployment, set strong database credentials and use a managed MySQL service; do not use the local root password.
+- Multi-warehouse inventory support.
+- Role-based access control.
+- Advanced reporting and analytics.
+- Cloud deployment.
+
+---
+
+**INVENTRIX** — Smarter Inventory. Better Control.
+<img width="1920" height="1080" alt="Screenshot (46)" src="https://github.com/user-attachments/assets/7ad5d4ae-4b7a-4b92-ba07-d6551623f776" />
+<img width="1920" height="1080" alt="Screenshot (47)" src="https://github.com/user-attachments/assets/8678026f-55f6-4dfb-8184-23e237eab698" />
+
+Developed by **Suryansh Sharma**.
+
+[GitHub](https://github.com/Offx-suryansh)
